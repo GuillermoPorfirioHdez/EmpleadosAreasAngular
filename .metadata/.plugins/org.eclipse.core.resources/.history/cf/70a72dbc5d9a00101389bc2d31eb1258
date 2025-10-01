@@ -1,0 +1,129 @@
+package com.empleados_service_controller;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import com.empleados_DTO.EmpleadoConAreaDTO;
+import com.empleados_service_entity.Empleado;
+import com.empleados_service_servicio.EmpleadoService;
+
+import java.util.List;
+
+// ===========================
+//  CONTROLADOR EMPLEADO
+// ===========================
+// Expone endpoints REST para gestionar empleados.
+// Se conecta con el servicio para aplicar la lógica de negocio.
+@RestController
+@RequestMapping("/api/empleados")
+@RequiredArgsConstructor // Lombok inyecta EmpleadoService en el constructor
+public class EmpleadoController {
+
+    private final EmpleadoService empleadoService;
+
+    // ===========================
+    // Crear nuevo empleado
+    // ===========================
+    // POST http://localhost:8081/api/empleados
+    // Body (JSON):
+    // {
+    //   "nombre": "Juan",
+    //   "apellido": "Pérez",
+    //   "email": "juan.perez@empresa.com",
+    //   "puesto": "Developer",
+    //   "areaId": 1
+    // }
+    @PostMapping
+    public ResponseEntity<Empleado> crearEmpleado(@RequestBody Empleado empleado) {
+        Empleado nuevoEmpleado = empleadoService.guardarEmpleado(empleado);
+        return new ResponseEntity<>(nuevoEmpleado, HttpStatus.CREATED);
+    }
+
+    // ===========================
+    // Listar todos los empleados
+    // ===========================
+    // GET http://localhost:8081/api/empleados
+    @GetMapping
+    public ResponseEntity<List<Empleado>> listarEmpleados() {
+        return ResponseEntity.ok(empleadoService.listarEmpleados());
+    }
+
+    // ===========================
+    // Obtener empleado por ID
+    // ===========================
+    // GET http://localhost:8081/api/empleados/1
+    @GetMapping("/{id}")
+    public ResponseEntity<Empleado> obtenerEmpleadoPorId(@PathVariable Long id) {
+        Empleado empleado = empleadoService.obtenerEmpleadoPorId(id)
+                .orElseThrow(() -> new RuntimeException("Empleado no encontrado con id " + id));
+        return ResponseEntity.ok(empleado);
+    }
+
+    // ===========================
+    // Obtener empleado por email
+    // ===========================
+    // GET http://localhost:8081/api/empleados/email/juan.perez@empresa.com
+    @GetMapping("/email/{email}")
+    public ResponseEntity<Empleado> obtenerEmpleadoPorEmail(@PathVariable String email) {
+        Empleado empleado = empleadoService.obtenerEmpleadoPorEmail(email)
+                .orElseThrow(() -> new RuntimeException("Empleado no encontrado con email " + email));
+        return ResponseEntity.ok(empleado);
+    }
+
+    // ===========================
+    // Obtener empleados por área
+    // ===========================
+    // GET http://localhost:8081/api/empleados/area/1
+    @GetMapping("/area/{areaId}")
+    public ResponseEntity<List<Empleado>> obtenerEmpleadosPorArea(@PathVariable Long areaId) {
+        return ResponseEntity.ok(empleadoService.obtenerEmpleadosPorArea(areaId));
+    }
+
+    // ===========================
+    // Obtener empleados por puesto
+    // ===========================
+    // GET http://localhost:8081/api/empleados/puesto/Developer
+    @GetMapping("/puesto/{puesto}")
+    public ResponseEntity<List<Empleado>> obtenerEmpleadosPorPuesto(@PathVariable String puesto) {
+        return ResponseEntity.ok(empleadoService.obtenerEmpleadosPorPuesto(puesto));
+    }
+
+    // ===========================
+    // Actualizar empleado
+    // ===========================
+    // PUT http://localhost:8081/api/empleados/1
+    // Body (JSON):
+    // {
+    //   "nombre": "Juan Carlos",
+    //   "apellido": "Pérez",
+    //   "email": "juan.carlos@empresa.com",
+    //   "puesto": "Senior Developer",
+    //   "areaId": 2
+    // }
+    @PutMapping("/{id}")
+    public ResponseEntity<Empleado> actualizarEmpleado(@PathVariable Long id, @RequestBody Empleado empleado) {
+        return ResponseEntity.ok(empleadoService.actualizarEmpleado(id, empleado));
+    }
+
+    // ===========================
+    // Eliminar empleado
+    // ===========================
+    // DELETE http://localhost:8081/api/empleados/1
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminarEmpleado(@PathVariable Long id) {
+        empleadoService.eliminarEmpleado(id);
+        return ResponseEntity.noContent().build();
+    }
+    
+ // ===========================
+ // Obtener empleado con su área (via Feign)
+ // ===========================
+ // GET http://localhost:8081/api/empleados/con-area/1
+ @GetMapping("/con-area/{idEmpleado}")
+ public ResponseEntity<EmpleadoConAreaDTO> obtenerEmpleadoConArea(@PathVariable Long idEmpleado) {
+     return ResponseEntity.ok(empleadoService.obtenerEmpleadoConArea(idEmpleado));
+ }
+
+}

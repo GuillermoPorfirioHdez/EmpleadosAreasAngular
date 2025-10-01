@@ -1,0 +1,5 @@
+package com.areas_service_feign;
+
+public class EmpleadoClient {
+
+}

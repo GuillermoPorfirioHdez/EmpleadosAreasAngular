@@ -1,0 +1,103 @@
+.container {
+  max-width: 950px;
+  margin: auto;
+}
+
+.titulo {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #0ff;
+  text-shadow: 0 0 10px #0ff;
+}
+
+.acciones {
+  text-align: right;
+  margin-bottom: 15px;
+}
+
+.tabla-empleados {
+  width: 100%;
+  border-collapse: collapse;
+  background: #111;
+  color: #eee;
+  box-shadow: 0 0 15px #0ff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tabla-empleados th, .tabla-empleados td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #333;
+}
+
+.tabla-empleados th {
+  background: #0ff;
+  color: #000;
+  text-transform: uppercase;
+}
+
+.tabla-empleados tr:nth-child(even) {
+  background: #1a1a1a;
+}
+
+.btn {
+  padding: 6px 12px;
+  margin: 0 4px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn.crear {
+  background: #28a745;
+  color: white;
+  box-shadow: 0 0 8px #28a745;
+}
+
+.btn.crear:hover {
+  background: #1e7e34;
+}
+
+.btn.editar {
+  background: #007bff;
+  color: white;
+  box-shadow: 0 0 8px #007bff;
+}
+
+.btn.editar:hover {
+  background: #0056b3;
+}
+
+.btn.eliminar {
+  background: #ff0033;
+  color: white;
+  box-shadow: 0 0 8px #ff0033;
+}
+
+.btn.eliminar:hover {
+  background: #b30024;
+}
+
+/* 🔹 Alerta Neon */
+.alert-neon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #111;
+  color: #0f0;
+  border: 2px solid #0f0;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 0 15px #0f0;
+  z-index: 9999;
+  animation: aparecer 0.5s ease-in-out;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,44 @@
+<div class="form-container">
+  <h2>Editar Empleado</h2>
+
+  <form *ngIf="empleado" (ngSubmit)="actualizarEmpleado()">
+    <!-- Nombre Completo -->
+    <div class="form-group">
+      <label for="nombreCompleto">Nombre Completo:</label>
+      <input
+        id="nombreCompleto"
+        type="text"
+        [(ngModel)]="empleado.nombreCompleto"
+        name="nombreCompleto"
+        required>
+    </div>
+
+    <!-- ID Empleado -->
+    <div class="form-group">
+      <label for="idEmpleado">ID Empleado:</label>
+      <input
+        id="idEmpleado"
+        type="number"
+        [(ngModel)]="empleado.idEmpleado"
+        name="idEmpleado"
+        required>
+    </div>
+
+    <!-- Área ID -->
+    <div class="form-group">
+      <label for="areaId">Área ID:</label>
+      <input
+        id="areaId"
+        type="number"
+        [(ngModel)]="empleado.areaId"
+        name="areaId"
+        required>
+    </div>
+
+    <!-- Botones -->
+    <div class="form-actions">
+      <button type="submit" class="btn neon-btn">Actualizar</button>
+      <a routerLink="/empleados" class="btn neon-btn cancel">Cancelar</a>
+    </div>
+  </form>
+</div>

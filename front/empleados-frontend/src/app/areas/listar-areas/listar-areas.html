@@ -1,0 +1,26 @@
+<div class="container mt-3">
+  <h2 class="titulo">Listado de Áreas</h2>
+  <div class="text-center mb-3">
+    <button class="btn crear" (click)="crearArea()">Crear Área</button>
+  </div>
+
+  <table class="tabla-empleados">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let area of areas">
+        <td>{{ area.id }}</td>
+        <td>{{ area.nombre }}</td>
+        <td>
+          <button class="btn editar" (click)="editarArea(area.id)">Editar</button>
+          <button class="btn eliminar" (click)="eliminarArea(area.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

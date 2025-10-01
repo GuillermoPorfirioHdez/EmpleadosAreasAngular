@@ -1,0 +1,29 @@
+
+<div class="container mt-3">
+  <h2>Crear Empleado</h2>
+
+ 
+  <div *ngIf="mensajeExito" class="alert alert-success">
+    {{ mensajeExito }}
+  </div>
+
+  <form (ngSubmit)="guardarEmpleado()" #empleadoForm="ngForm">
+    <div class="mb-3">
+      <label>Nombre Completo:</label>
+      <input type="text" [(ngModel)]="empleado.nombreCompleto" name="nombreCompleto" required class="form-control"/>
+    </div>
+
+    <div class="mb-3">
+      <label>ID Empleado:</label>
+      <input type="number" [(ngModel)]="empleado.idEmpleado" name="idEmpleado" required class="form-control"/>
+    </div>
+
+    <div class="mb-3">
+      <label>ID Área:</label>
+      <input type="number" [(ngModel)]="empleado.areaId" name="areaId" required class="form-control"/>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a routerLink="/empleados" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>

@@ -1,0 +1,16 @@
+<div class="container mt-3">
+  <h2>Editar Área</h2>
+  <form *ngIf="area" (ngSubmit)="actualizarArea()">
+    <div class="mb-3">
+      <label>Nombre:</label>
+      <input 
+        type="text" 
+        class="form-control" 
+        [value]="area.nombre" 
+        (input)="area.nombre = $event.target.value" 
+        required>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a routerLink="/areas" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>

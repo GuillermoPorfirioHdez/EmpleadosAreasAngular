@@ -1,0 +1,17 @@
+package com.areas_service_repository;
+
+
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.areas_service_entity.Area;
+
+/**
+ * Repositorio para la entidad Area.
+ * Hereda de JpaRepository para obtener métodos CRUD automáticamente.
+ */
+@Repository
+public interface AreaRepository extends JpaRepository<Area, Long> {
+    // Aquí se pueden agregar consultas personalizadas si se necesitan
+}

@@ -1,0 +1,32 @@
+<div class="container mt-3">
+  <h2 class="titulo">Listado de Empleados</h2>
+
+  
+  <div class="text-center mb-3">
+    <button class="btn crear" (click)="crearEmpleado()"> Crear Empleado</button>
+  </div>
+
+  <table class="tabla-empleados">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre Completo</th>
+        <th>ID Empleado</th>
+        <th>ID Área</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let empleado of empleados">
+        <td>{{ empleado.id }}</td>
+        <td>{{ empleado.nombreCompleto }}</td>
+        <td>{{ empleado.idEmpleado }}</td>
+        <td>{{ empleado.areaId }}</td>
+        <td>
+          <button class="btn editar" (click)="editarEmpleado(empleado.id)"> Editar</button>
+          <button class="btn eliminar" (click)="eliminarEmpleado(empleado.id)"> Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

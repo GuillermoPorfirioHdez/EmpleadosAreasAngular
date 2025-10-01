@@ -1,0 +1,28 @@
+# ======================================
+# Configuracion general del Gateway
+# ======================================
+spring.application.name=api-gateway
+server.port=9999
+spring.main.web-application-type=reactive
+
+# ======================================
+# Eureka
+# ======================================
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+# ======================================
+# Configuracion del Gateway
+# ======================================
+# Activar descubrimiento automatico (opcional, si quieres rutas dinamicas)
+spring.cloud.gateway.server.webflux.discovery.locator.enabled=false
+
+# Rutas manuales actualizadas
+spring.cloud.gateway.server.webflux.routes[0].id=empleados
+spring.cloud.gateway.server.webflux.routes[0].uri=lb://EMPLEADOS-SERVICE
+spring.cloud.gateway.server.webflux.routes[0].predicates[0]=Path=/api/empleados/**
+
+spring.cloud.gateway.server.webflux.routes[1].id=areas
+spring.cloud.gateway.server.webflux.routes[1].uri=lb://AREAS-SERVICE
+spring.cloud.gateway.server.webflux.routes[1].predicates[0]=Path=/api/areas/**

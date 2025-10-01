@@ -1,0 +1,26 @@
+package com.empleados_service_servicio;
+
+
+import java.util.List;
+import java.util.Optional;
+
+import com.empleados_service_entity.Empleado;
+
+public interface EmpleadoService {
+
+    Empleado guardarEmpleado(Empleado empleado);
+
+    List<Empleado> listarEmpleados();
+
+    Optional<Empleado> obtenerEmpleadoPorId(Long id);
+
+    Optional<Empleado> obtenerEmpleadoPorEmail(String email);
+
+    List<Empleado> obtenerEmpleadosPorArea(Long areaId);
+
+    List<Empleado> obtenerEmpleadosPorPuesto(String puesto);
+
+    Empleado actualizarEmpleado(Long id, Empleado empleadoActualizado);
+
+    void eliminarEmpleado(Long id);
+}

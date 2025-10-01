@@ -1,0 +1,34 @@
+package com.api_gateway_config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.reactive.CorsWebFilter;
+import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource;
+
+@Configuration
+public class GatewayCorsConfig {
+
+    @Bean
+    CorsWebFilter corsWebFilter() {
+        CorsConfiguration corsConfig = new CorsConfiguration();
+
+        // Permite enviar cookies/autenticación si fuera necesario
+        corsConfig.setAllowCredentials(true);
+
+        // Permite cualquier cabecera HTTP
+        corsConfig.addAllowedHeader("*");
+
+        // Permite cualquier método HTTP: GET, POST, PUT, DELETE, OPTIONS...
+        corsConfig.addAllowedMethod("*");
+
+        // Permite solicitudes desde cualquier origen (útil en desarrollo)
+        corsConfig.addAllowedOriginPattern("*");
+
+        // Fuente de configuración CORS para todas las rutas del gateway
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", corsConfig);
+
+        return new CorsWebFilter(source);
+    }
+}

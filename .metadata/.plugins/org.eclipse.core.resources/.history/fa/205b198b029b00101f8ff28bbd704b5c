@@ -1,0 +1,32 @@
+package com.empleados_service_entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
+
+@Entity
+@Table(name = "EMPLEADOS", uniqueConstraints = {
+        @UniqueConstraint(columnNames = "idEmpleado")
+})
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Empleado {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id; 
+
+    @NotNull(message = "El nombre completo es obligatorio")
+    @Column(nullable = false, length = 150)
+    private String nombreCompleto;
+
+    @NotNull(message = "El ID de empleado es obligatorio")
+    @Column(nullable = false, unique = true)
+    private Integer idEmpleado;
+
+    @NotNull(message = "El área es obligatoria")
+    @Column(nullable = false)
+    private Integer areaId;
+}

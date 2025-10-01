@@ -1,0 +1,87 @@
+package com.empleados_service_controller;
+
+import com.empleados_service_entity.Empleado;
+import com.empleados_service_servicio.EmpleadoService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+@RestController
+@RequestMapping("/api/empleados") 
+@RequiredArgsConstructor
+public class EmpleadoController {
+
+    private final EmpleadoService empleadoService;
+
+    /**
+     * POST /api/empleados
+     * Crear un nuevo empleado.
+     * Body (JSON):
+     * {
+     *   "nombreCompleto": "Juan Pérez",
+     *   "idEmpleado": 101,
+     *   "areaId": 1
+     * }
+     * Respuesta: 201 Created + empleado creado
+     */
+    @PostMapping
+    public ResponseEntity<Empleado> crearEmpleado(@Valid @RequestBody Empleado empleado) {
+        return new ResponseEntity<>(empleadoService.crearEmpleado(empleado), HttpStatus.CREATED);
+    }
+
+    /**
+     * GET /api/empleados
+     * Obtener todos los empleados.
+     * Respuesta: 200 OK + lista de empleados
+     */
+    @GetMapping
+    public ResponseEntity<List<Empleado>> listarEmpleados() {
+        return ResponseEntity.ok(empleadoService.listarEmpleados());
+    }
+
+    /**
+     * GET /api/empleados/{id}
+     * Obtener un empleado por su ID.
+     * PathVariable: id (Long)
+     * Respuesta: 200 OK + empleado | 404 Not Found si no existe
+     */
+    @GetMapping("/{id}")
+    public ResponseEntity<Empleado> obtenerEmpleadoPorId(@PathVariable Long id) {
+        return empleadoService.obtenerEmpleadoPorId(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    /**
+     * PUT /api/empleados/{id}
+     * Actualizar un empleado existente.
+     * PathVariable: id (Long)
+     * Body (JSON):
+     * {
+     *   "nombreCompleto": "Juan Pérez Actualizado",
+     *   "idEmpleado": 101,
+     *   "areaId": 2
+     * }
+     * Respuesta: 200 OK + empleado actualizado
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<Empleado> actualizarEmpleado(@PathVariable Long id,
+                                                       @Valid @RequestBody Empleado empleado) {
+        return ResponseEntity.ok(empleadoService.actualizarEmpleado(id, empleado));
+    }
+
+    /**
+     * DELETE /api/empleados/{id}
+     * Eliminar un empleado por ID.
+     * PathVariable: id (Long)
+     * Respuesta: 204 No Content si se elimina correctamente
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminarEmpleado(@PathVariable Long id) {
+        empleadoService.eliminarEmpleado(id);
+        return ResponseEntity.noContent().build();
+    }
+}

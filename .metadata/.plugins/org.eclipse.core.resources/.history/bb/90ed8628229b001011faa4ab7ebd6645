@@ -1,0 +1,42 @@
+package com.empleados_service_exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+
+// 
+//  MANEJADOR GLOBAL DE EXCEPCIONES
+//@ControllerAdvice permite centralizar el manejo de errores
+
+@ControllerAdvice
+public class GlobalExceptionHandler {
+
+    // Manejo específico de ResourceNotFoundException
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> manejarResourceNotFound(ResourceNotFoundException ex) {
+        Map<String, Object> error = new HashMap<>();
+        error.put("timestamp", LocalDateTime.now());
+        error.put("status", HttpStatus.NOT_FOUND.value());
+        error.put("error", "Recurso no encontrado");
+        error.put("mensaje", ex.getMessage());
+
+        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+    }
+
+    // Manejo genérico de cualquier otra excepción
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String, Object>> manejarExcepcionGeneral(Exception ex) {
+        Map<String, Object> error = new HashMap<>();
+        error.put("timestamp", LocalDateTime.now());
+        error.put("status", HttpStatus.INTERNAL_SERVER_ERROR.value());
+        error.put("error", "Error interno del servidor");
+        error.put("mensaje", ex.getMessage());
+
+        return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+}

@@ -1,0 +1,62 @@
+package com.areas_service_controller;
+
+import com.areas_service_entity.Area;
+import com.areas_service_servicio.AreaService;
+import com.areas_service.service.AreaEmpleadoService;
+import com.areas_service.client.EmpleadoClient.EmpleadoResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * Controlador REST para gestionar Areas y su comunicación con Empleados.
+ */
+@RestController
+@RequestMapping("/api/areas")
+@RequiredArgsConstructor // Constructor con campos finales
+public class AreaController {
+
+    private final AreaService areaService;
+    
+
+    // =======================
+    // Endpoints de Areas
+    // =======================
+
+    // GET http://localhost:8082/api/areas
+    @GetMapping
+    public List<Area> getAllAreas() {
+        return areaService.getAllAreas();
+    }
+
+    // GET http://localhost:8082/api/areas/{id}
+    @GetMapping("/{id}")
+    public ResponseEntity<Area> getAreaById(@PathVariable Long id) {
+        return areaService.getAreaById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // POST http://localhost:8082/api/areas
+    @PostMapping
+    public Area createArea(@RequestBody Area area) {
+        return areaService.createArea(area);
+    }
+
+    // PUT http://localhost:8082/api/areas/{id}
+    @PutMapping("/{id}")
+    public Area updateArea(@PathVariable Long id, @RequestBody Area area) {
+        return areaService.updateArea(id, area);
+    }
+
+    // DELETE http://localhost:8082/api/areas/{id}
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteArea(@PathVariable Long id) {
+        areaService.deleteArea(id);
+        return ResponseEntity.noContent().build();
+    }
+
+   
+}

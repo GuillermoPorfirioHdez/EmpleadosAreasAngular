@@ -1,0 +1,27 @@
+# -------------------------------
+# General
+# -------------------------------
+spring.application.name=api-gateway
+server.port=9999
+spring.main.web-application-type=reactive
+
+# -------------------------------
+# Eureka config - El gateway se registra en Eureka
+# -------------------------------
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+
+# -------------------------------
+# Desactivar discovery locator para evitar conflictos
+# -------------------------------
+spring.cloud.gateway.discovery.locator.enabled=false
+
+spring.cloud.gateway.routes[0].id=empleados-service
+spring.cloud.gateway.routes[0].uri=lb://EMPLEADOS-SERVICE
+spring.cloud.gateway.routes[0].predicates[0]=Path=/empleados/**
+
+spring.cloud.gateway.routes[1].id=areas-service
+spring.cloud.gateway.routes[1].uri=lb://AREAS-SERVICE
+spring.cloud.gateway.routes[1].predicates[0]=Path=/areas/**
+

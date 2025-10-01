@@ -1,0 +1,25 @@
+package com.empleados_service_repository;
+
+
+
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.empleados_service_entity.Empleado;
+
+import java.util.Optional;
+import java.util.List;
+
+@Repository
+public interface EmpleadoRepository extends JpaRepository<Empleado, Long> {
+
+    // Buscar empleado por email (para validar que no se repita)
+    Optional<Empleado> findByEmail(String email);
+
+    // Buscar empleados por área
+    List<Empleado> findByAreaId(Long areaId);
+
+    // Buscar empleados por puesto
+    List<Empleado> findByPuesto(String puesto);
+}

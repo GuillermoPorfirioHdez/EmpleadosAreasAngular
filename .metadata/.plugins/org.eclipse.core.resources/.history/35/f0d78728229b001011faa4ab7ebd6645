@@ -1,0 +1,9 @@
+package com.empleados_service_exception;
+
+//Lanza este error cuando no se encuentra un registro en la BD.
+public class ResourceNotFoundException extends RuntimeException {
+
+ public ResourceNotFoundException(String mensaje) {
+     super(mensaje);
+ }
+}
